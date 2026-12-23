@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fbf5e8">
-  <title>晴空金矿 · 像素淘金</title>
+  <meta name="theme-color" content="#131725">
+  <title>月夜金矿 · 像素淘金</title>
   <link rel="stylesheet" href="style.css">
   <script src="art.js" defer></script>
   <script src="game.js" defer></script>
@@ -14,7 +14,7 @@
     <div class="topbar-inner">
       <a class="brand" href="./index.html">
         <span class="brand-mark"><canvas data-icon="pick" width="20" height="20" aria-hidden="true"></canvas></span>
-        <span>晴空金矿 <small>SUNNY GOLD MINE</small></span>
+        <span>月夜金矿 <small>MOONLIT GOLD MINE</small></span>
       </a>
       <button class="sound-button" id="sound" type="button" aria-pressed="false" aria-label="开启音效">
         <canvas data-icon="muted" width="16" height="16" aria-hidden="true"></canvas>
@@ -26,8 +26,8 @@
   <main class="page">
     <div class="intro">
       <div>
-        <h1>晴空金矿<span class="title-sparkle" aria-hidden="true">✦</span></h1>
-        <p>看准时机，放下矿钩，把地底的宝藏带上来。</p>
+        <h1>月夜金矿<span class="title-sparkle" aria-hidden="true">✦</span></h1>
+        <p>趁着月色放下矿钩，把地底的宝藏带上来。</p>
       </div>
       <div class="record">
         <canvas data-icon="cup" width="20" height="20" aria-hidden="true"></canvas>
@@ -35,7 +35,7 @@
       </div>
     </div>
 
-    <section class="game" aria-label="晴空金矿游戏">
+    <section class="game" aria-label="月夜金矿游戏">
       <dl class="hud">
         <div class="stat"><canvas data-icon="flag" width="20" height="20" aria-hidden="true"></canvas><div><dt>关卡</dt><dd id="level">01</dd></div></div>
         <div class="stat"><canvas data-icon="coin" width="20" height="20" aria-hidden="true"></canvas><div><dt>本关得分</dt><dd id="score">0</dd></div></div>
@@ -44,7 +44,7 @@
       </dl>
 
       <div class="field" id="field">
-        <canvas id="mine" width="576" height="248" aria-label="蓝天、白云和草地下面埋着大小金块、石头与宝石。点击矿场或按空格开始游戏和放钩。"></canvas>
+        <canvas id="mine" width="576" height="248" aria-label="月牙和星空下的矿场里埋着大小金块、石头和宝石。点击矿场或按空格开始游戏和放钩。"></canvas>
         <div class="overlay" id="overlay" hidden>
           <div class="result">
             <canvas id="result-icon" data-icon="cup" width="20" height="20" aria-hidden="true"></canvas>
