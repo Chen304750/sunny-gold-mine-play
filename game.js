@@ -4,11 +4,14 @@
   const art = window.MineArt;
   const view = document.querySelector('#mine');
   const ctx = view.getContext('2d');
-  const background = art.landscape();
   const action = document.querySelector('#action');
   const actionLabel = document.querySelector('#action-label');
   const overlay = document.querySelector('#overlay');
   const resultAction = document.querySelector('#result-action');
+  const resultIcon = document.querySelector('#result-icon');
+  const themeButton = document.querySelector('#theme');
+  const themeIcon = themeButton.querySelector('canvas');
+  const icons = document.querySelectorAll('canvas[data-icon]');
   const soundButton = document.querySelector('#sound');
   const soundIcon = soundButton.querySelector('canvas');
   const timer = document.querySelector('#time');
@@ -16,6 +19,18 @@
   const announce = document.querySelector('#announcement');
   const recordKey = 'sunny-gold-mine.best';
   const soundKey = 'sunny-gold-mine.sound';
+  const themes = {
+    night: {
+      title: '月夜金矿', subtitle: 'MOONLIT GOLD MINE', color: '#131725',
+      intro: '趁着月色放下矿钩，把地底的宝藏带上来。',
+      sky: '月牙和星空下的矿场', nextIcon: 'sun', nextLabel: '切换白天',
+    },
+    day: {
+      title: '晴空金矿', subtitle: 'SUNNY GOLD MINE', color: '#fbf5e8',
+      intro: '看准时机，放下矿钩，把地底的宝藏带上来。',
+      sky: '蓝天和白云下的矿场', nextIcon: 'moon', nextLabel: '切换月夜',
+    },
+  };
   const stages = [
     { target: 600, seconds: 45 }, { target: 850, seconds: 45 },
     { target: 1050, seconds: 43 }, { target: 1200, seconds: 42 },
@@ -45,6 +60,8 @@
   let lastSecond = -1;
   let best = Number(read(recordKey)) || 0;
   let sound = read(soundKey) === 'on';
+  let theme = 'night';
+  let background;
   let audio;
   let field = makeField(0);
   let angle = -.29;
@@ -54,10 +71,10 @@
   let caught = null;
   let floating = [];
 
-  document.querySelectorAll('canvas[data-icon]').forEach(canvas => art.icon(canvas, canvas.dataset.icon));
   document.querySelectorAll('canvas[data-ore]').forEach(canvas => {
     art.drawOre(canvas.getContext('2d'), canvas.dataset.ore, 16, 12);
   });
+  updateTheme();
   updateSound();
   updateHud();
   draw(0);
@@ -84,11 +101,32 @@
     });
   }
 
+  function updateTheme() {
+    const appearance = themes[theme];
+    background = art.landscape(theme);
+    document.documentElement.dataset.theme = theme;
+    document.title = `${appearance.title} · 像素淘金`;
+    document.querySelector('meta[name="theme-color"]').content = appearance.color;
+    document.querySelector('#brand-name').textContent = appearance.title;
+    document.querySelector('#brand-subtitle').textContent = appearance.subtitle;
+    document.querySelector('#game-title').textContent = appearance.title;
+    document.querySelector('#intro-copy').textContent = appearance.intro;
+    document.querySelector('#theme-label').textContent = appearance.nextLabel;
+    view.setAttribute('aria-label', `${appearance.sky}里埋着大小金块、石头和宝石。点击矿场或按空格开始游戏和放钩。`);
+    themeIcon.dataset.icon = appearance.nextIcon;
+    icons.forEach(drawIcon);
+  }
+
+  function drawIcon(canvas) {
+    art.icon(canvas, canvas.dataset.icon, theme);
+  }
+
   function updateSound() {
     soundButton.setAttribute('aria-pressed', String(sound));
     soundButton.setAttribute('aria-label', sound ? '关闭音效' : '开启音效');
     document.querySelector('#sound-label').textContent = sound ? '音效开' : '音效关';
-    art.icon(soundIcon, sound ? 'sound' : 'muted');
+    soundIcon.dataset.icon = sound ? 'sound' : 'muted';
+    drawIcon(soundIcon);
   }
 
   function play(notes, type = 'square') {
@@ -167,7 +205,8 @@
     document.querySelector('#result-text').textContent = cleared
       ? `本关 ${score} 分，累计 ${total} 分。`
       : `本关 ${score} / ${stages[stage].target} 分，累计 ${total} 分。`;
-    art.icon(document.querySelector('#result-icon'), cleared ? 'cup' : 'clock');
+    resultIcon.dataset.icon = cleared ? 'cup' : 'clock';
+    drawIcon(resultIcon);
     resultAction.textContent = state === 'cleared' ? '进入下一关' : '再玩一次';
     overlay.hidden = false;
     action.hidden = true;
@@ -274,6 +313,10 @@
     }
   }
 
+  themeButton.addEventListener('click', () => {
+    theme = theme === 'night' ? 'day' : 'night';
+    updateTheme();
+  });
   soundButton.addEventListener('click', () => {
     sound = !sound;
     save(soundKey, sound ? 'on' : 'off');

@@ -1,33 +1,39 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131725">
   <title>月夜金矿 · 像素淘金</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="art.js" defer></script>
-  <script src="game.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=day-night">
+  <script src="art.js?v=day-night" defer></script>
+  <script src="game.js?v=day-night" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="./index.html">
         <span class="brand-mark"><canvas data-icon="pick" width="20" height="20" aria-hidden="true"></canvas></span>
-        <span>月夜金矿 <small>MOONLIT GOLD MINE</small></span>
+        <span><span id="brand-name">月夜金矿</span> <small id="brand-subtitle">MOONLIT GOLD MINE</small></span>
       </a>
-      <button class="sound-button" id="sound" type="button" aria-pressed="false" aria-label="开启音效">
-        <canvas data-icon="muted" width="16" height="16" aria-hidden="true"></canvas>
-        <span id="sound-label">音效关</span>
-      </button>
+      <div class="topbar-actions">
+        <button class="toolbar-button" id="theme" type="button">
+          <canvas data-icon="sun" width="16" height="16" aria-hidden="true"></canvas>
+          <span id="theme-label">切换白天</span>
+        </button>
+        <button class="toolbar-button" id="sound" type="button" aria-pressed="false" aria-label="开启音效">
+          <canvas data-icon="muted" width="16" height="16" aria-hidden="true"></canvas>
+          <span id="sound-label">音效关</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main class="page">
     <div class="intro">
       <div>
-        <h1>月夜金矿<span class="title-sparkle" aria-hidden="true">✦</span></h1>
-        <p>趁着月色放下矿钩，把地底的宝藏带上来。</p>
+        <h1><span id="game-title">月夜金矿</span><span class="title-sparkle" aria-hidden="true">✦</span></h1>
+        <p id="intro-copy">趁着月色放下矿钩，把地底的宝藏带上来。</p>
       </div>
       <div class="record">
         <canvas data-icon="cup" width="20" height="20" aria-hidden="true"></canvas>
@@ -35,7 +41,7 @@
       </div>
     </div>
 
-    <section class="game" aria-label="月夜金矿游戏">
+    <section class="game" aria-labelledby="game-title">
       <dl class="hud">
         <div class="stat"><canvas data-icon="flag" width="20" height="20" aria-hidden="true"></canvas><div><dt>关卡</dt><dd id="level">01</dd></div></div>
         <div class="stat"><canvas data-icon="coin" width="20" height="20" aria-hidden="true"></canvas><div><dt>本关得分</dt><dd id="score">0</dd></div></div>
