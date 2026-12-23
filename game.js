@@ -40,6 +40,7 @@
     target: document.querySelector('#target'),
     name: document.querySelector('#level-name'),
     rule: document.querySelector('#level-rule'),
+    hint: document.querySelector('#level-hint'),
     objective: document.querySelector('#level-objective'),
   };
   let state = 'ready';
@@ -140,6 +141,8 @@
     labels.rule.textContent = goals.extra
       ? `限时内达到 ${level.target} 分并完成附加目标。`
       : `限时内达到 ${level.target} 分即可过关。`;
+    labels.hint.hidden = !level.hint;
+    labels.hint.textContent = level.hint ?? '';
     labels.objective.hidden = !goals.extra;
     labels.objective.textContent = goals.extra ? objectiveText(goals.extra) : '';
     bestLabel.textContent = best;
@@ -175,7 +178,7 @@
     action.classList.add('is-playing');
     actionLabel.textContent = '放下矿钩';
     updateHud();
-    announce.textContent = `第 ${stage + 1} 关，${level.name}。${labels.rule.textContent}${labels.objective.textContent}`;
+    announce.textContent = `第 ${stage + 1} 关，${level.name}。${labels.rule.textContent}${labels.hint.textContent}${labels.objective.textContent}`;
     play([[400, 0, .08], [600, .09, .12]], 'triangle');
   }
 
