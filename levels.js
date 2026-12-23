@@ -15,15 +15,16 @@ window.MineLevels = (() => {
       ],
     },
     {
-      name: '外缘矿脉', target: 850, seconds: 45, swingSpeed: 1.385,
+      name: '乱石矿道', target: 850, seconds: 45, swingSpeed: 1.385,
+      hint: '岩石回收较慢。清掉中间的岩石可以抓到后面的宝石，也可以绕到两侧挖金块。',
       deposits: [
-        ['small', 39, 153], ['large', 68, 196], ['rock', 103, 162], ['small', 126, 125],
-        ['gem', 129, 217], ['large', 161, 157], ['rock', 168, 201], ['small', 197, 123],
-        ['small', 207, 208], ['rock', 221, 152], ['large', 240, 186], ['rock', 268, 226],
-        ['small', 276, 133], ['large', 316, 171], ['small', 330, 222], ['rock', 349, 139],
-        ['large', 370, 215], ['small', 386, 128], ['gem', 399, 178], ['rock', 449, 151],
-        ['large', 459, 202], ['small', 470, 128], ['rock', 508, 224], ['large', 514, 174],
-        ['small', 547, 200],
+        // Central ore lies directly behind the three shallower rocks.
+        ['rock', 264, 155], ['rock', 298, 152], ['rock', 335, 156],
+        ['large', 239, 205], ['gem', 298, 202], ['gem', 363, 208],
+        ['small', 96, 141], ['small', 175, 131], ['small', 225, 135],
+        ['large', 145, 167], ['large', 211, 161], ['rock', 52, 218],
+        ['small', 371, 135], ['small', 421, 131], ['small', 500, 141],
+        ['large', 383, 159], ['large', 467, 173], ['rock', 524, 219],
       ],
     },
     {
