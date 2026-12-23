@@ -1,0 +1,57 @@
+:root {
+  color-scheme: dark;
+  color: #fff7e6;
+  background: #101d2d;
+  font-family: 'Microsoft YaHei UI', 'PingFang SC', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+.home { position: relative; isolation: isolate; min-width: 280px; min-height: 100svh; margin: 0; }
+.home-art, .home::before { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.home-art { z-index: -2; object-fit: cover; object-position: 59% 48%; }
+.home::before {
+  z-index: -1;
+  content: '';
+  background: linear-gradient(90deg, #090f1bd1 0%, #0b162d56 38%, transparent 68%),
+    linear-gradient(0deg, #080f1de6 0%, transparent 36%, transparent 78%, #080f1d7d 100%);
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 3px solid #f8d27a; outline-offset: 5px; }
+.home-shell { display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; width: min(1256px, calc(100% - 96px)); margin: 0 auto; padding: 24px 0 32px; }
+.home-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.home-brand { display: flex; align-items: center; gap: 11px; font-size: 16px; font-weight: 900; letter-spacing: .14em; text-shadow: 0 2px 9px #101523; }
+.gold-mark {
+  display: block; width: 31px; height: 29px;
+  background: conic-gradient(from 35deg at 49% 47%, #f3a52d 0deg 64deg, #bb6623 64deg 135deg, #ed9d31 135deg 214deg, #ffe69c 214deg 284deg, #ffd16b 284deg);
+  clip-path: polygon(25% 9%, 74% 5%, 96% 33%, 82% 77%, 46% 98%, 8% 81%, 0 41%);
+}
+.guide-link { padding: 10px 14px; border: 1px solid #c0d4e765; border-radius: 7px; background: #141d2ab5; font-size: 13px; font-weight: 700; }
+.guide-link span { margin-left: 5px; color: #ffdb88; }
+.guide-link:hover { background: #24364be6; }
+.home-shell main { display: grid; align-items: center; padding-block: 64px; }
+.home-intro { max-width: 510px; }
+.home-intro h1 { margin: 0; font-size: clamp(58px, 7.4vw, 108px); line-height: 1.1; font-weight: 950; letter-spacing: .045em; text-shadow: 0 5px 26px #060c18b3; }
+.home-intro h1 span { color: #ffce76; }
+.home-intro p { max-width: 425px; margin: 22px 0 28px; color: #f4eadb; font-size: clamp(15px, 1.6vw, 19px); line-height: 1.75; text-shadow: 0 2px 12px #020a15; }
+.enter-mine { display: inline-flex; gap: 35px; align-items: center; justify-content: space-between; padding: 13px 18px 13px 22px; border: 1px solid #ffe79c; border-radius: 8px; background: linear-gradient(#ffe39a, #f3b54b); box-shadow: 0 4px 0 #9e5b25, 0 10px 30px #0a111f90; color: #311e12; font-size: 17px; font-weight: 950; }
+.enter-mine span { font-size: 22px; line-height: 1; }
+.enter-mine:hover { background: #ffe3a0; }
+.enter-mine:active { transform: translateY(2px); box-shadow: 0 2px 0 #9e5b25; }
+.home-guide { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; padding: 15px 20px; border: 1px solid #b6cbe44d; border-left: 3px solid #ffd07a; border-radius: 7px; background: #0c1826c9; backdrop-filter: blur(6px); }
+.home-guide h2 { margin: 0 0 4px; color: #ffdf9f; font-size: 15px; }
+.home-guide p { margin: 0; color: #cbd7e6; font-size: 13px; }
+.home-guide ul { display: flex; gap: 11px 20px; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; }
+.home-guide li { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.home-guide kbd, .tap-icon { display: grid; place-items: center; min-height: 25px; border: 1px solid #52657b; border-bottom-width: 3px; border-radius: 4px; padding: 2px 6px; color: #f9e6bf; background: #263347; }
+.home-guide kbd { font: 800 10px/1.1 ui-monospace, Consolas, monospace; }
+
+@media (max-width: 720px) {
+  .home-art { height: min(74svh, 540px); object-position: 75% 40%; mask-image: linear-gradient(#000 75%, transparent); }
+  .home::before { background: linear-gradient(0deg, #101d2d 18%, #101d2d00 77%), linear-gradient(180deg, #080f1d9e, transparent 30%); }
+  .home-shell { width: calc(100% - 36px); padding: 15px 0 16px; }
+  .home-shell main { align-items: end; padding: min(34svh, 265px) 0 33px; }
+  .home-intro h1 { font-size: clamp(47px, 12vw, 78px); }
+  .home-intro p { margin: 12px 0 18px; }
+  .enter-mine { padding-block: 10px; }
+  .home-guide { padding: 12px; }
+}

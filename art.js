@@ -353,9 +353,11 @@ window.MineArt = (() => {
   function icon(canvas, kind, theme) {
     const ctx = canvas.getContext('2d');
     const rows = iconPixels[kind];
-    const colors = theme === 'day'
-      ? { '#': '#523b29', Y: kind === 'moon' ? '#505882' : '#f5b837', R: '#c86641' }
-      : { '#': kind === 'pick' ? '#3d2b19' : '#c2cce6', Y: '#ffcf72', R: '#ec927e' };
+    const colors = {
+      '#': kind === 'pick' ? '#163543' : '#cedcf3',
+      Y: kind === 'moon' ? '#bdc5ff' : '#ffcf72',
+      R: theme === 'day' ? '#ffc48e' : '#ff9acb',
+    };
     const offsetX = Math.floor((canvas.width - rows[0].length) / 2);
     const offsetY = Math.floor((canvas.height - rows.length) / 2);
     ctx.clearRect(0, 0, canvas.width, canvas.height);

@@ -1,84 +1,36 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="night">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#131725">
-  <title>月夜金矿 · 像素淘金</title>
-  <link rel="stylesheet" href="style.css?v=day-night">
-  <script src="art.js?v=day-night" defer></script>
-  <script src="game.js?v=day-night" defer></script>
+  <meta name="theme-color" content="#101d2d">
+  <title>晴空金矿 · 像素淘金游戏</title>
+  <link rel="stylesheet" href="home.css">
 </head>
-<body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="./index.html">
-        <span class="brand-mark"><canvas data-icon="pick" width="20" height="20" aria-hidden="true"></canvas></span>
-        <span><span id="brand-name">月夜金矿</span> <small id="brand-subtitle">MOONLIT GOLD MINE</small></span>
-      </a>
-      <div class="topbar-actions">
-        <button class="toolbar-button" id="theme" type="button">
-          <canvas data-icon="sun" width="16" height="16" aria-hidden="true"></canvas>
-          <span id="theme-label">切换白天</span>
-        </button>
-        <button class="toolbar-button" id="sound" type="button" aria-pressed="false" aria-label="开启音效">
-          <canvas data-icon="muted" width="16" height="16" aria-hidden="true"></canvas>
-          <span id="sound-label">音效关</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="page">
-    <div class="intro">
+<body class="home">
+  <img class="home-art" src="assets/mine-hero.webp" width="1536" height="1024" alt="" fetchpriority="high">
+  <div class="home-shell">
+    <header class="home-header">
+      <div class="home-brand"><span class="gold-mark" aria-hidden="true"></span>晴空金矿</div>
+      <a class="guide-link" href="#guide">玩法说明 <span aria-hidden="true">↓</span></a>
+    </header>
+    <main>
+      <section class="home-intro" aria-labelledby="home-title">
+        <h1 id="home-title">晴空<span>金矿</span></h1>
+        <p>看准时机放钩，把地底的宝藏带回地面。</p>
+        <a class="enter-mine" href="play.html">进入矿场 <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+    <section class="home-guide" id="guide" aria-labelledby="guide-title">
       <div>
-        <h1><span id="game-title">月夜金矿</span><span class="title-sparkle" aria-hidden="true">✦</span></h1>
-        <p id="intro-copy">趁着月色放下矿钩，把地底的宝藏带上来。</p>
+        <h2 id="guide-title">怎么玩</h2>
+        <p>在倒计时结束前达到本关目标分数。</p>
       </div>
-      <div class="record">
-        <canvas data-icon="cup" width="20" height="20" aria-hidden="true"></canvas>
-        <div><span>最高纪录</span><strong id="best">0</strong></div>
-      </div>
-    </div>
-
-    <section class="game" aria-labelledby="game-title">
-      <dl class="hud">
-        <div class="stat"><canvas data-icon="flag" width="20" height="20" aria-hidden="true"></canvas><div><dt>关卡</dt><dd id="level">01</dd></div></div>
-        <div class="stat"><canvas data-icon="coin" width="20" height="20" aria-hidden="true"></canvas><div><dt>本关得分</dt><dd id="score">0</dd></div></div>
-        <div class="stat"><canvas data-icon="target" width="20" height="20" aria-hidden="true"></canvas><div><dt>目标分数</dt><dd id="target">600</dd></div></div>
-        <div class="stat"><canvas data-icon="clock" width="20" height="20" aria-hidden="true"></canvas><div><dt>剩余时间</dt><dd id="time">45<span> 秒</span></dd></div></div>
-      </dl>
-
-      <div class="field" id="field">
-        <canvas id="mine" width="576" height="248" aria-label="月牙和星空下的矿场里埋着大小金块、石头和宝石。点击矿场或按空格开始游戏和放钩。"></canvas>
-        <div class="overlay" id="overlay" hidden>
-          <div class="result">
-            <canvas id="result-icon" data-icon="cup" width="20" height="20" aria-hidden="true"></canvas>
-            <h2 id="result-title"></h2>
-            <p id="result-text"></p>
-            <button class="primary" type="button" id="result-action"></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="controls">
-        <p class="hint"><kbd>SPACE</kbd><span>按空格或轻点矿场放钩</span></p>
-        <button class="primary" id="action" type="button">
-          <span class="action-icon" aria-hidden="true"></span><span id="action-label">开始挖矿</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="legend" aria-labelledby="legend-title">
-      <h2 id="legend-title">矿物图鉴</h2>
       <ul>
-        <li><canvas data-ore="small" width="32" height="24" aria-hidden="true"></canvas><div>小金块 <strong>+100</strong></div></li>
-        <li><canvas data-ore="large" width="32" height="24" aria-hidden="true"></canvas><div>大金块 <strong>+250</strong></div></li>
-        <li><canvas data-ore="gem" width="32" height="24" aria-hidden="true"></canvas><div>蓝宝石 <strong>+400</strong></div></li>
-        <li><canvas data-ore="rock" width="32" height="24" aria-hidden="true"></canvas><div>岩石 <strong>+25</strong></div></li>
+        <li><kbd>SPACE</kbd> 按空格放钩</li>
+        <li><span class="tap-icon" aria-hidden="true">◎</span> 轻点矿场放钩</li>
       </ul>
     </section>
-    <p class="visually-hidden" id="announcement" aria-live="polite"></p>
-  </main>
+  </div>
 </body>
 </html>

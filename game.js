@@ -21,12 +21,12 @@
   const soundKey = 'sunny-gold-mine.sound';
   const themes = {
     night: {
-      title: '月夜金矿', subtitle: 'MOONLIT GOLD MINE', color: '#131725',
+      title: '月夜金矿', subtitle: 'MOONLIT GOLD MINE', color: '#0b1020',
       intro: '趁着月色放下矿钩，把地底的宝藏带上来。',
       sky: '月牙和星空下的矿场', nextIcon: 'sun', nextLabel: '切换白天',
     },
     day: {
-      title: '晴空金矿', subtitle: 'SUNNY GOLD MINE', color: '#fbf5e8',
+      title: '晴空金矿', subtitle: 'SUNNY GOLD MINE', color: '#111a2b',
       intro: '看准时机，放下矿钩，把地底的宝藏带上来。',
       sky: '蓝天和白云下的矿场', nextIcon: 'moon', nextLabel: '切换月夜',
     },
