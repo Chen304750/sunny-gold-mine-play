@@ -2,6 +2,7 @@
 
 (() => {
   const art = window.MineArt;
+  const { levels, createField, checkGoals } = window.MineLevels;
   const view = document.querySelector('#mine');
   const ctx = view.getContext('2d');
   const action = document.querySelector('#action');
@@ -31,39 +32,28 @@
       sky: '蓝天和白云下的矿场', nextIcon: 'moon', nextLabel: '切换月夜',
     },
   };
-  const stages = [
-    { target: 600, seconds: 45 }, { target: 850, seconds: 45 },
-    { target: 1050, seconds: 43 }, { target: 1200, seconds: 42 },
-    { target: 1400, seconds: 40 },
-  ];
-  const deposits = [
-    ['small', 45, 151], ['large', 74, 197], ['rock', 106, 167], ['small', 131, 123],
-    ['gem', 132, 221], ['large', 165, 161], ['rock', 174, 198], ['small', 200, 119],
-    ['small', 211, 211], ['rock', 226, 147], ['large', 245, 181], ['gem', 272, 223],
-    ['small', 277, 132], ['large', 310, 169], ['small', 332, 218], ['rock', 346, 138],
-    ['large', 372, 218], ['small', 391, 128], ['gem', 398, 177], ['rock', 445, 155],
-    ['large', 456, 203], ['small', 474, 133], ['rock', 505, 226], ['large', 516, 171],
-    ['small', 547, 197],
-  ];
   const minLength = 15;
   const swingLimit = 1.42;
   const labels = {
     level: document.querySelector('#level'),
     score: document.querySelector('#score'),
     target: document.querySelector('#target'),
+    name: document.querySelector('#level-name'),
+    rule: document.querySelector('#level-rule'),
+    objective: document.querySelector('#level-objective'),
   };
   let state = 'ready';
   let stage = 0;
   let total = 0;
-  let score = 0;
-  let remaining = stages[0].seconds;
+  let round = { score: 0, collected: {} };
+  let remaining = levels[stage].seconds;
   let lastSecond = -1;
   let best = Number(read(recordKey)) || 0;
   let sound = read(soundKey) === 'on';
   let theme = 'night';
   let background;
   let audio;
-  let field = makeField(0);
+  let field = createField(levels[stage]);
   let angle = -.29;
   let direction = 1;
   let length = minLength;
@@ -87,18 +77,6 @@
   function save(key, value) {
     try { localStorage.setItem(key, value); }
     catch { /* The game also runs when browser storage is unavailable. */ }
-  }
-
-  function makeField(index) {
-    const rand = art.random(1982 + index * 117);
-    return deposits.map(([baseKind, x, y], i) => {
-      const kind = index > 0 && baseKind === 'gem' && (i + index) % 4 === 0 ? 'rock' : baseKind;
-      return {
-        kind,
-        x: index ? x + Math.round((rand() - .5) * 13) : x,
-        y: index ? y + Math.round((rand() - .5) * 11) : y,
-      };
-    });
   }
 
   function updateTheme() {
@@ -149,10 +127,21 @@
     } catch { /* Gameplay does not depend on the audio device. */ }
   }
 
-  function updateHud() {
+  function objectiveText({ label, current, target }) {
+    return `${label} ${current} / ${target}`;
+  }
+
+  function updateHud(goals = checkGoals(levels[stage], round)) {
+    const level = levels[stage];
     labels.level.textContent = String(stage + 1).padStart(2, '0');
-    labels.score.textContent = score;
-    labels.target.textContent = stages[stage].target;
+    labels.score.textContent = round.score;
+    labels.target.textContent = level.target;
+    labels.name.textContent = level.name;
+    labels.rule.textContent = goals.extra
+      ? `限时内达到 ${level.target} 分并完成附加目标。`
+      : `限时内达到 ${level.target} 分即可过关。`;
+    labels.objective.hidden = !goals.extra;
+    labels.objective.textContent = goals.extra ? objectiveText(goals.extra) : '';
     bestLabel.textContent = best;
     updateTimer();
   }
@@ -170,9 +159,10 @@
       stage = 0;
       total = 0;
     }
-    score = 0;
-    remaining = stages[stage].seconds;
-    field = makeField(stage);
+    const level = levels[stage];
+    round = { score: 0, collected: {} };
+    remaining = level.seconds;
+    field = createField(level);
     angle = 0;
     direction = 1;
     length = minLength;
@@ -185,7 +175,7 @@
     action.classList.add('is-playing');
     actionLabel.textContent = '放下矿钩';
     updateHud();
-    announce.textContent = `第 ${stage + 1} 关开始，目标 ${stages[stage].target} 分。`;
+    announce.textContent = `第 ${stage + 1} 关，${level.name}。${labels.rule.textContent}${labels.objective.textContent}`;
     play([[400, 0, .08], [600, .09, .12]], 'triangle');
   }
 
@@ -198,13 +188,14 @@
     }
   }
 
-  function finish(cleared) {
-    state = cleared && stage + 1 < stages.length ? 'cleared' : 'finished';
+  function finish(cleared, goals = checkGoals(levels[stage], round)) {
+    state = cleared && stage + 1 < levels.length ? 'cleared' : 'finished';
     const title = cleared ? (state === 'cleared' ? '成功过关！' : '全部通关！') : '时间到啦';
+    const extra = !cleared && goals.extra ? `${objectiveText(goals.extra)}。` : '';
     document.querySelector('#result-title').textContent = title;
     document.querySelector('#result-text').textContent = cleared
-      ? `本关 ${score} 分，累计 ${total} 分。`
-      : `本关 ${score} / ${stages[stage].target} 分，累计 ${total} 分。`;
+      ? `本关 ${round.score} 分，累计 ${total} 分。`
+      : `本关 ${round.score} / ${levels[stage].target} 分，累计 ${total} 分。${extra}`;
     resultIcon.dataset.icon = cleared ? 'cup' : 'clock';
     drawIcon(resultIcon);
     resultAction.textContent = state === 'cleared' ? '进入下一关' : '再玩一次';
@@ -220,8 +211,10 @@
   }
 
   function takeOre() {
-    const value = art.ores[caught.kind].value;
-    score += value;
+    const kind = caught.kind;
+    const value = art.ores[kind].value;
+    round.score += value;
+    round.collected[kind] = (round.collected[kind] ?? 0) + 1;
     total += value;
     if (total > best) {
       best = total;
@@ -229,9 +222,11 @@
     }
     floating.push({ ...pointAt(minLength), text: `+${value}`, life: 1.05 });
     caught = null;
-    updateHud();
-    announce.textContent = `获得 ${value} 分，本关 ${score} 分。`;
-    if (score >= stages[stage].target) finish(true);
+    const goals = checkGoals(levels[stage], round);
+    updateHud(goals);
+    const extra = goals.extra ? `${objectiveText(goals.extra)}。` : '';
+    announce.textContent = `获得 ${value} 分，本关 ${round.score} 分。${extra}`;
+    if (goals.cleared) finish(true, goals);
     else play([[523,0,.09],[784,.08,.13]], 'triangle');
   }
 
@@ -248,7 +243,7 @@
     }
 
     if (hookState === 'swinging') {
-      const speed = state === 'ready' ? .64 : 1.29 + stage * .095;
+      const speed = state === 'ready' ? .64 : levels[stage].swingSpeed;
       angle += speed * dt * direction;
       if (Math.abs(angle) >= swingLimit) {
         angle = swingLimit * direction;
